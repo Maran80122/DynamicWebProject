@@ -11,6 +11,20 @@ import com.turf.util.DBUtil;
 @WebServlet("/BookingServlet")
 public class BookingServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
+     @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        HttpSession session = request.getSession(false);
+        Object uidObj = (session != null) ? session.getAttribute("user_id") : null;
+        if (uidObj == null && session != null) {
+            uidObj = session.getAttribute("userId");
+        }
+        if (uidObj == null) {
+            response.sendRedirect("login.jsp?msg=login_required");
+            return;
+        }
+        response.sendRedirect("Booking.jsp");
+    }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
