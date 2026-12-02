@@ -5,9 +5,9 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DBUtil {
-    private static final String DEFAULT_URL = "jdbc:mysql://localhost:3306/turfdb";
+       private static final String DEFAULT_URL = "jdbc:mysql://autorack.proxy.rlwy.net:10079/turfdb?useSSL=false&allowPublicKeyRetrieval=true";
     private static final String DEFAULT_USER = "root";
-    private static final String DEFAULT_PASS = ""; // set DB_PASS in your environment instead
+    private static final String DEFAULT_PASS = "BcXfqxgUkFsQgEYjtZnlarUnxGUBaYli";
 
     static {
         try {
