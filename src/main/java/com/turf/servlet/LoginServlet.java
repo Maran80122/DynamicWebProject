@@ -40,6 +40,7 @@ public class LoginServlet extends HttpServlet {
                         String role = rs.getString("role");
 
                         HttpSession session = request.getSession(true);
+                        session.setAttribute("user", name);
                         session.setAttribute("user_id", userId);
                         session.setAttribute("userId", userId);
                         session.setAttribute("user_name", name);
