@@ -1,5 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" language="java" isELIgnored="true" %>
 <%
+        response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+        response.setHeader("Pragma", "no-cache");
+        response.setDateHeader("Expires", 0);
     // Check if user is logged in (checks both user_id and userId)
     Object loggedInUser = session != null ? session.getAttribute("user_id") : null;
     if (loggedInUser == null && session != null) {
