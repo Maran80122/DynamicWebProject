@@ -1,13 +1,4 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-
-    <% 
-        String error = request.getParameter("error");
-        if ("1".equals(error)) {
-    %>
-        <p class="error">❌ Invalid email or password!</p>
-    <% 
-        }
-    %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -110,6 +101,17 @@
   <div class="auth-card">
     <h2 id="formTitle">User Login</h2>
 
+    <% if ("login_required".equals(request.getParameter("msg"))) { %>
+      <div class="alert alert-warning py-2 text-center small mb-3" role="alert">
+        Please login first to access Booking and Book Now.
+      </div>
+    <% } %>
+    <% if ("1".equals(request.getParameter("error"))) { %>
+      <div class="alert alert-danger py-2 text-center small mb-3" role="alert">
+        Invalid email or password!
+      </div>
+    <% } %>
+
     <!-- User Login Form -->
     <form action="LoginServlet" method="post">
 
@@ -157,25 +159,27 @@
       }, 6000);
     });
 
-    // Toggle between User and Admin login
+    // Toggle between User and Admin login (only when elements exist)
     const toggleAdmin = document.getElementById("toggleAdmin");
     const userForm = document.getElementById("userForm");
     const adminForm = document.getElementById("adminForm");
     const formTitle = document.getElementById("formTitle");
 
-    toggleAdmin.addEventListener("click", () => {
-      if (adminForm.classList.contains("hidden")) {
-        userForm.classList.add("hidden");
-        adminForm.classList.remove("hidden");
-        formTitle.innerText = "Admin Login";
-        toggleAdmin.innerText = "Back to User Login";
-      } else {
-        adminForm.classList.add("hidden");
-        userForm.classList.remove("hidden");
-        formTitle.innerText = "User Login";
-        toggleAdmin.innerText = "Admin Login";
-      }
-    });
+    if (toggleAdmin && userForm && adminForm) {
+      toggleAdmin.addEventListener("click", () => {
+        if (adminForm.classList.contains("hidden")) {
+          userForm.classList.add("hidden");
+          adminForm.classList.remove("hidden");
+          formTitle.innerText = "Admin Login";
+          toggleAdmin.innerText = "Back to User Login";
+        } else {
+          adminForm.classList.add("hidden");
+          userForm.classList.remove("hidden");
+          formTitle.innerText = "User Login";
+          toggleAdmin.innerText = "Admin Login";
+        }
+      });
+    }
   </script>
 </body>
 </html>
