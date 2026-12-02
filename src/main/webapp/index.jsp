@@ -2,6 +2,15 @@
 <%
   // Change "user" if your LoginServlet saves the session under a different name
   boolean isLoggedIn = (session.getAttribute("user") != null);
+  Object uidAttr = session.getAttribute("user_id");
+  if (uidAttr == null) uidAttr = session.getAttribute("userId");
+  if (uidAttr == null) uidAttr = session.getAttribute("user");
+  boolean isLoggedIn = (uidAttr != null);
+
+  String displayName = (String) session.getAttribute("user_name");
+  if (displayName == null) displayName = (String) session.getAttribute("userName");
+  if (displayName == null) displayName = (String) session.getAttribute("user");
+
   String bookingUrl = isLoggedIn ? "Booking.jsp" : "login.jsp?msg=login_required";
 %>
 <!DOCTYPE html>
@@ -140,13 +149,20 @@
         <li class="nav-item"><a class="nav-link" href="pricing.html"><i class="bi bi-cash-stack"></i> Pricing</a></li>
         <li class="nav-item"><a class="nav-link" href="gallery.html"><i class="bi bi-image-fill"></i> Gallery</a></li>
         <li class="nav-item"><a class="nav-link" href="contact.html"><i class="bi bi-telephone-fill"></i> Contact</a></li>
+   <% if (!isLoggedIn) { %>
         <li class="nav-item ms-lg-3 my-2 my-lg-0">
           <a href="register.html" target="_blank" class="btn btn-sm btn-outline-success me-2">Register</a>
           <a href="login.html" target="_blank" class="btn btn-sm btn-success">Login</a>
+          <a href="register.jsp" class="btn btn-sm btn-outline-success me-2">Register</a>
+          <a href="login.jsp" class="btn btn-sm btn-success">Login</a>
         </li>
         <li class="nav-item ms-lg-2">
+        <% } else { %>
+        <li class="nav-item ms-lg-3 my-2 my-lg-0 d-flex align-items-center">
+          <span class="text-success fw-semibold me-3">Welcome, <%= displayName != null ? displayName : "Player" %></span>
           <a href="LogoutServlet" class="btn btn-sm btn-danger">Logout</a>
         </li>
+        <% } %>
       </ul>
     </div>
   </div>
