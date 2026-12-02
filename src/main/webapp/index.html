@@ -307,7 +307,7 @@
     <ul class="navbar-nav ms-auto d-flex flex-row align-items-center">
       <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-house-door-fill"></i> Home</a></li>
       <li class="nav-item"><a class="nav-link" href="#about"><i class="bi bi-info-circle-fill"></i> About</a></li>
-      <li class="nav-item"><a class="nav-link" href="Booking.html"><i class="bi bi-calendar-check-fill"></i> Booking</a></li>
+      <li class="nav-item"><a class="nav-link" href="Booking.jsp"><i class="bi bi-calendar-check-fill"></i> Booking</a></li>
       <li class="nav-item"><a class="nav-link" href="pricing.html"><i class="bi bi-cash-stack"></i> Pricing</a></li>
       <li class="nav-item"><a class="nav-link" href="gallery.html"><i class="bi bi-image-fill"></i> Gallery</a></li>
       <li class="nav-item"><a class="nav-link" href="contact.html"><i class="bi bi-telephone-fill"></i> Contact</a></li>
@@ -424,7 +424,7 @@
       <h4>Quick Links</h4>
       <a href="#turf1" class="flow-hover"><i class="bi bi-house-fill"></i> Home</a>
       <a href="#about" class="flow-hover"><i class="bi bi-info-circle-fill"></i> About</a>
-    <a href="Booking.html" class="flow-hover"><i class="bi bi-calendar-check-fill"></i> Booking</a>
+    <a href="Booking.jsp" class="flow-hover"><i class="bi bi-calendar-check-fill"></i> Booking</a>
       <a href="pricing.html" class="flow-hover"><i class="bi bi-cash-stack"></i> Pricing</a>
       <a href="gallery.html" class="flow-hover"><i class="bi bi-image-fill"></i> Gallery</a>
       <a href="contact.html" class="flow-hover"><i class="bi bi-telephone-fill"></i> Contact</a>
@@ -509,15 +509,15 @@
     });
   });
 
-  // Hero Button → just go to Booking.jsp
+  // Hero Button → go to Booking.jsp (protected by AuthFilter)
   function goToBooking() {
-    window.location.href = "Booking.html";
+    window.location.href = "Booking.jsp";
   }
 
     // Booking navbar link
-    const bookingLink = document.querySelector('a.nav-link[href="Booking.html"], a.nav-link[href="Booking.html"]');
+    const bookingLink = document.querySelector('a.nav-link[href="Booking.jsp"]');
     if (bookingLink) {
-      bookingLink.setAttribute("href", "Booking.html");
+      bookingLink.setAttribute("href", "Booking.jsp");
     }
  
 
