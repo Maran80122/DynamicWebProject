@@ -155,7 +155,7 @@
 <% } else { %>
         <li class="nav-item ms-lg-3 my-2 my-lg-0 d-flex align-items-center">
           <span class="text-success fw-semibold me-3">Welcome, <%= displayName != null ? displayName : "Player" %></span>
-          <a href="logout" class="btn btn-sm btn-danger">Logout</a>
+          <a href="LogoutServlet" class="btn btn-sm btn-danger">Logout</a>
         </li>
 <% } %>
       </ul>
